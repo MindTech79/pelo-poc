@@ -564,5 +564,35 @@
     }
   });
 </script>
+  <script>
+  let activeBackend = 'https://pelo-complete.onrender.com';
+
+  function getApiKey() {
+    const inputEl = document.getElementById('apiKeyInput');
+    const typed = inputEl ? inputEl.value.trim() : '';
+    if (typed) return typed;
+    try {
+      return (sessionStorage.getItem(API_KEY_STORAGE) || '').trim();
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function saveApiKey() {
+    const inputEl = document.getElementById('apiKeyInput');
+    const val = inputEl ? inputEl.value.trim() : '';
+    if (!val) {
+      try { sessionStorage.removeItem(API_KEY_STORAGE); } catch (_) {}
+      log('⚠️ Enter an API key (e.g. pelo-admin-secret-2026) before clicking Save Key.', 'warn');
+      return;
+    }
+    try {
+      sessionStorage.setItem(API_KEY_STORAGE, val);
+      log(`🔑 X-API-Key saved (${val.length} chars). Ready for Step 1.`, 'ok');
+    } catch (err) {
+      log(`⚠️ sessionStorage blocked (${err.message}); using key from input field directly.`, 'warn');
+    }
+  }
+</script>
 </body>
 </html>
